@@ -69,12 +69,12 @@ Avant de lancer le projet, vérifier que les outils suivants sont installés :
 Le backend se connecte à une base de données **MySQL**.  
 Les paramètres de connexion se trouvent dans `backend/src/main/resources/application.properties` :
 
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/test_db?createDatabaseIfNotExist=true
-spring.datasource.username=root
-spring.datasource.password=root
+spring.datasource.url=${DB_URL:jdbc:mysql://127.0.0.1:3306/devops_db}
+spring.datasource.username=${DB_USERNAME:devops}
+spring.datasource.password=${DB_PASSWORD}
 spring.jpa.hibernate.ddl-auto=update
-```
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
 
 > La base de données `test_db` est créée automatiquement au premier démarrage.  
 > Modifier `username` et `password` selon votre configuration MySQL locale.
@@ -228,9 +228,3 @@ pipeline {
 
 **ESPRIT — UP ASI**  
 ### Test automatique du webhook GitHub → Jenkins
-azerytyyyyyyyyyyy
-nouuuuuuuuuur
-123456789
-ineeeees
-azertytghhh
-Modification effectuée pour vérifier le déclenchement automatique du pipeline après un push.

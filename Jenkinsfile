@@ -26,7 +26,17 @@ pipeline {
         stage('Tests') {
             steps {
                 dir('backend') {
-                    sh './mvnw test'
+                    withCredentials([string(
+                        credentialsId: 'mysql-password',
+                        variable: 'DB_PASSWORD'
+                    )]) {
+                        withEnv([
+                            'DB_URL=jdbc:mysql://127.0.0.1:3306/devops_db',
+                            'DB_USERNAME=devops'
+                        ]) {
+                            sh './mvnw test'
+                        }
+                    }
                 }
             }
         }
